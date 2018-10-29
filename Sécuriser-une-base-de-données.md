@@ -20,6 +20,6 @@ flush privileges;
 
 - Echaper tout charactères spéciaux dans les formulaires et nettoyer son code.
 
-- Utiliser le port 55555 l'accès SSH au serveur au lieu de 22 pour disuader des attaques de force brute.
+- Utiliser le port 55555 pour l'accès SSH au serveur au lieu de 22 pour disuader des attaques de force brute.
 
 - Toujours mettre à jour le logiciel de base de données.
