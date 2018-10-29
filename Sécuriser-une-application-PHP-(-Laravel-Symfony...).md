@@ -26,3 +26,18 @@ if (password_verify('iamapassword', $hash)) {
 ## Utiliser un template framework
 * Pour éviter que des petits malins incorpore du code Javascript malveillant dans des formulaires ou pages contrôlées par l'utilisateur, on utilisera une solution de template personnalisée comme Twig.
 * Twig utilise sa propre syntaxe de modèle qui vous évite d'oublier d'échapper aux données de l'utilisateur.
+
+## Filtrer et valider toutes les données
+* Quelle que soit l'origine des données, qu’il s’agisse d’un fichier de configuration, de l’environnement serveur, de GET et POST ou autre, il faut pas avoir confiance et absolument **filtrer et valider**. Pour cela des bibliothèques sont disponibles pour Symfony et Laravel
+* Symfony : [Doc Symfony - Validation](https://symfony.com/doc/current/validation.html)
+* Laravel : [Doc Laravel - Validation](https://laravel.com/docs/5.6/validation)
+
+## Utiliser des requêtes paramétrées
+* Pour éviter les attaques par injection SQL, ne jamais concaténer ou interpoler des chaînes SQL avec des données externes.
+* On utilisera plutôt des requêtes paramétrées et des instructions préparées : [PHP doc - Requêtes préparées](https://secure.php.net/manual/fr/mysqli.quickstart.prepared-statements.php)
+
+## Définir open_basedir
+* La directive open_basedir limite les fichiers accessibles par PHP à l'arborescence de répertoires spécifiée, y compris le fichier lui-même. Cette directive n'est PAS affectée par l'activation ou la désactivation du mode sans échec. 
+* Plus d'info : [Doc PHP - open_basedir](https://secure.php.net/manual/en/ini.core.php#ini.open-basedir)
+
+
