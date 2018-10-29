@@ -12,12 +12,11 @@
 * Il est recommandé de désactiver la renégociation initiée par les clients, et d'activer le mode de renégociation sécurisée du serveur.
 * Il est recommandé de désactiver la compression sur le protocole SSL/TLS afin d'éviter l'attaque CRIME.
 ### Les mots de passe
-
-    * Utilisez un mot de passe unique pour chaque service. En particulier, l’utilisation d’un même mot de passe entre sa messagerie professionnelle et sa messagerie personnelle est impérativement à proscrire 
-    * Choisissez un mot de passe qui n’a pas de lien avec vous (mot de passe composé d’un nom de société, d’une date de naissance, etc.) 
-   * Ne demandez jamais à un tiers de générer pour vous un mot de passe 
-    * Modifiez systématiquement et au plus tôt les mots de passe par défaut lorsque les systèmes en contiennent 
-    * Renouvelez vos mots de passe avec une fréquence raisonnable. Tous les 90 jours est un bon compromis pour les systèmes contenant des données sensibles 
-    * Ne stockez pas les mots de passe dans un fichier sur un poste informatique particulièrement exposé au risque (exemple : en ligne sur Internet), encore moins sur un papier facilement accessible 
-    * Ne vous envoyez pas vos propres mots de passe sur votre messagerie personnelle 
-    * Configurez les logiciels, y compris votre navigateur web, pour qu’ils ne se « souviennent » pas des mots de passe choisis.
+* Utilisez un mot de passe unique pour chaque service. En particulier, l’utilisation d’un même mot de passe entre sa messagerie professionnelle et sa messagerie personnelle est impérativement à proscrire 
+* Choisissez un mot de passe qui n’a pas de lien avec vous (mot de passe composé d’un nom de société, d’une date de naissance, etc.) 
+* Ne demandez jamais à un tiers de générer pour vous un mot de passe 
+* Modifiez systématiquement et au plus tôt les mots de passe par défaut lorsque les systèmes en contiennent 
+* Renouvelez vos mots de passe avec une fréquence raisonnable. Tous les 90 jours est un bon compromis pour les systèmes contenant des données sensibles 
+* Ne stockez pas les mots de passe dans un fichier sur un poste informatique particulièrement exposé au risque (exemple : en ligne sur Internet), encore moins sur un papier facilement accessible 
+* Ne vous envoyez pas vos propres mots de passe sur votre messagerie personnelle 
+* Configurez les logiciels, y compris votre navigateur web, pour qu’ils ne se « souviennent » pas des mots de passe choisis.
