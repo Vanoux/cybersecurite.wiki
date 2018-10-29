@@ -1,6 +1,6 @@
 ## Limiter la racine web à un index.php
 * Diriger notre serveur web vers un répertoire contenant un index.php qui constituera le point d'entrée **unique** de l'ensemble du site.
-* Aucuns fichiers de configuration ne doit être placé dans la racine web, car le serveur peut les diffuser publiquement.
+* Aucuns fichiers de configuration ne doit être placé dans la racine web, car le serveur peut les diffuser publiquement. ( comme le fichier .env par exemple)
 * Seul les fichiers statiques devraient figurer dans la racine web (Javascript / Css / Images).
 
 ## Désactiver les erreurs d'affichages
