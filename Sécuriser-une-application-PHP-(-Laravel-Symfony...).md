@@ -56,10 +56,12 @@ On peut utiliser les fonctions **filter_var** et **filter_input** pour nettoyer 
 ## Crypter toutes les communications
 * Lors de la communication avec d'autres services ou mécanismes de stockages, il est important de toujours utiliser des connexions chiffrées.
 * Avec Curl et Soap, notamment, il faut toujours utiliser les https URL des API pour vérifier que les données en transit sont cryptées.
+* Let's Encrypt est une autorité de certification, qui vous permettra d’obtenir un certificat pour le domaine de votre site Web et activer l'HTTPS
 
 ## Utiliser un template framework
 * Pour éviter que des petits malins incorpore du code Javascript malveillant dans des formulaires ou pages contrôlées par l'utilisateur, on utilisera une solution de template personnalisée comme Twig.
 * Twig utilise sa propre syntaxe de modèle qui vous évite d'oublier d'échapper aux données de l'utilisateur.
+Le mécanisme standard de défense contre les injections de code dans du HTML consiste à échapper (escape) toutes les données dynamiques incluses dans le code HTML
 
 ## Utiliser des requêtes paramétrées
 * Pour éviter les attaques par injection SQL, ne jamais concaténer ou interpoler des chaînes SQL avec des données externes.
