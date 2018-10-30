@@ -21,3 +21,8 @@
 * Ne vous envoyez pas vos propres mots de passe sur votre messagerie personnelle 
 * Configurez les logiciels, y compris votre navigateur web, pour qu’ils ne se « souviennent » pas des mots de passe choisis.
 * Choisissez des mots de passe d’au moins 12 caractères de types différents (majuscules, minuscules, chiffres, caractères spéciaux).
+
+### Heroku 
+* Utiliser les variables d'environnements
+* Penser à indiquer le buildpack
+* Faire un fichier procfile 
