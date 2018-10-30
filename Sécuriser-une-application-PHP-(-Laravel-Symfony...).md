@@ -63,7 +63,7 @@ On peut utiliser les fonctions **filter_var** et **filter_input** pour nettoyer 
 * Twig utilise sa propre syntaxe de modèle qui sert de défense contre les injections de code dans du HTML en échappant (escape) toutes les données dynamiques incluses dans le code HTML. 
 
 ## Utiliser des requêtes paramétrées
-* Pour éviter les attaques par injection SQL, ne jamais concaténer ou interpoler des chaînes SQL avec des données externes.
+* Pour éviter les attaques par injection SQL, ne jamais concaténer ou interpoler des chaînes SQL avec des données externes. https://github.com/Vanoux/cybersecurite/wiki/S%C3%A9curiser-une-base-de-donn%C3%A9es
 * On utilisera plutôt des requêtes paramétrées et des instructions préparées : [PHP doc - Requêtes préparées](https://secure.php.net/manual/fr/mysqli.quickstart.prepared-statements.php)
 
 ## Définir open_basedir
