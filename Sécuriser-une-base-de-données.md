@@ -2,7 +2,7 @@
 
 - Utiliser l'encryption pour les données concernant les utilisateurs (mots de passe, email, informations personnelles), ainsi que pour les données sensibles telles que les tokens, les adresses email et les informations liés à des paiements ou transactions.
 
-- Toujours avoir un lieu de stockage suplémentaire (en cas de vol, fuite ou corruption des donnés) pour les données et crypter celles-ci.
+- Toujours avoir des backups sur un lieu de stockage suplémentaire (en cas de vol, fuite ou corruption des donnés) pour les données et crypter celles-ci. Faire des sauvegardes régulières de la base de données.
 
 - Attribuer les privilèges minimaux aux utilisateurs pour intéragir avec la base de données.
 
@@ -18,8 +18,20 @@ flush privileges;
 
 - Se prémunir des injections SQL en utilisant uniquement des requêtes préparés. Utiliser un framework ou un ORM peut aider mais ne protège pas systèmatiquement.
 
-- Echaper tout charactères spéciaux dans les formulaires et nettoyer son code.
+- Echapper tout charactères spéciaux dans les formulaires et nettoyer son code.
 
 - Utiliser le port 55555 pour l'accès SSH au serveur au lieu de 22 pour disuader des attaques de force brute.
 
 - Toujours mettre à jour le logiciel de base de données.
+
+## Failles de sécurité : 
+
+- Un mauvais déployement de la base de données.
+- Une base de données non à jour et non protégée.
+- Les fuites de données.
+- Backup de base de données volés.
+- Abuser des fonctionnalités.
+- Un manque de hiérarchie dans les utilisateurs et leurs droits.
+- Ne pas ségmenter la base de données en fonction des droits d'utilisateurs.
+- Les injections SQL, NoSQL.
+- Stocker les clés d'accès à la base de données sur des disques accessibles ou en ligne (e.g : [Trello](https://medium.freecodecamp.org/discovering-the-hidden-mine-of-credentials-and-sensitive-information-8e5ccfef2724)).
