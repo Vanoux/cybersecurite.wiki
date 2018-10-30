@@ -26,11 +26,22 @@ Il existe 2 modules remplaçant des fonctionnalités d'express:
 
 #### 5. Assurer la sécurisation des dépendances  
 npm est un outil de gestion des dépendances. Mais les packages sont susceptibles de contenir des vulnérabilités critiques qui risquent d’affecter l'application entière.  
-Depuis npm@6, `npm`  
+Depuis npm@6, `npm` vérifie automatiquement les paquets à l'installation, mais on peut utiliser npm audit pour analyser l'arbre des dépendances.  
 ```sh
 $ npm audit
 ```  
-```bash
-$ npm audit
+Si vous voulez aller plus loin, il est possible d'utiliser Snyk.  
+  
+Snyk est un outils en ligne de commande qui offre aussi une intégration à Github et qui vérifie les différentes vulnérabilités de leur base de données sur les dépendances de votre applications. Pour installer la CLI :  
+```sh
+$ npm install -g snyk
+$ cd your-app
 ```  
-
+Pour tester votre application :  
+```sh
+$ snyk test
+```  
+Si vous préférez utiliser un assistant pour appliquer des mises à jour ou des patches pour régler les problèmes de vulnérabilité trouvés :  
+```sh
+$ snyk wizard
+```
