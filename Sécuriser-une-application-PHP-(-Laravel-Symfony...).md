@@ -60,8 +60,7 @@ On peut utiliser les fonctions **filter_var** et **filter_input** pour nettoyer 
 
 ## Utiliser un template framework
 * Pour éviter que des petits malins incorpore du code Javascript malveillant dans des formulaires ou pages contrôlées par l'utilisateur, on utilisera une solution de template personnalisée comme Twig.
-* Twig utilise sa propre syntaxe de modèle qui vous évite d'oublier d'échapper aux données de l'utilisateur.
-Le mécanisme standard de défense contre les injections de code dans du HTML consiste à échapper (escape) toutes les données dynamiques incluses dans le code HTML
+* Twig utilise sa propre syntaxe de modèle qui sert de défense contre les injections de code dans du HTML en échappant (escape) toutes les données dynamiques incluses dans le code HTML. 
 
 ## Utiliser des requêtes paramétrées
 * Pour éviter les attaques par injection SQL, ne jamais concaténer ou interpoler des chaînes SQL avec des données externes.
