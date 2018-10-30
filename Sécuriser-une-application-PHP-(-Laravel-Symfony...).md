@@ -32,7 +32,6 @@ if (password_verify('iamapassword', $hash)) {
 ## Filtrer et valider toutes les données
 * Quelle que soit l'origine des données, qu’il s’agisse d’un fichier de configuration, de l’environnement serveur, de GET et POST ou autre, il ne faut jamais faire confiance aux entrées extérieures dans votre code PHP. Pour cela il faut absolument prendre soin de **filtrer et valider** ces entrées. 
 * On peut utiliser les fonctions **filter_var** et **filter_input** pour nettoyer les entrées textuelles et valider les données comme les emails.
-Plus d'infos : 
    - [Doc PHP - filter_var](http://php.net/manual/fr/function.filter-var.php) 
    - [Doc PHP - filter_input](http://www.php.net/manual/fr/function.filter-input.php)
 
