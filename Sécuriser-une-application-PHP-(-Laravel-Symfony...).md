@@ -56,7 +56,7 @@ On peut utiliser les fonctions **filter_var** et **filter_input** pour nettoyer 
 ## Crypter toutes les communications
 * Lors de la communication avec d'autres services ou mécanismes de stockages, il est important de toujours utiliser des connexions chiffrées.
 * Avec Curl et Soap, notamment, il faut toujours utiliser les https URL des API pour vérifier que les données en transit sont cryptées.
-* Let's Encrypt est une autorité de certification, qui vous permettra d’obtenir un certificat pour le domaine de votre site Web et activer l'HTTPS
+* Let's Encrypt est une autorité de certification, qui vous permettra d’obtenir un certificat pour le domaine de votre site Web et activer l'HTTPS. [Site officiel Let's Encrypt](https://letsencrypt.org/fr/)
 
 ## Utiliser un template framework
 * Pour éviter que des petits malins incorpore du code Javascript malveillant dans des formulaires ou pages contrôlées par l'utilisateur, on utilisera une solution de template personnalisée comme Twig.
