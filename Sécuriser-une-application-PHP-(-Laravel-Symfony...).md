@@ -3,9 +3,27 @@
 * Aucuns fichiers de configuration ne doit être placé dans la racine web, car le serveur peut les diffuser publiquement. ( comme le fichier .env par exemple)
 * Seul les fichiers statiques devraient figurer dans la racine web (Javascript / Css / Images).
 
-## Désactiver les erreurs d'affichages
-* display_error permet d'afficher les erreurs qui se produisent lors de l’exécution avec un php.ini mais ces erreurs peuvent laisser échapper des informations importantes (notamment des informations secrètes et des reques SQL).
-* Il est important de désactiver display_error en production.
+## Désactiver les rapports d'erreurs 
+* display_error permet d'afficher La journalisation des erreurs qui se produisent pour repérer les points qui posent problème dans votre application. Mais ces erreurs peuvent laisser échapper des informations importantes (notamment des informations secrètes et des requêtes SQL).
+* Il est important de désactiver display_error en production pour se protéger efficacement contre ce genre de problèmes. Il faudra configurer votre serveur différemment entre la version de développement et celle pour la production.
+
+**Mode développement** : Configurez les paramètres suivants dans votre fichier php.ini pour afficher les erreurs en mode développement.
+```
+display_errors = On
+display_startup_errors = On
+error_reporting = -1
+log_errors = On
+```
+**Mode Production** : Configurez votre fichier php.ini de cette façon pour cacher l’affichage d’erreurs dans votre environnement de production.
+```
+display_errors = Off
+display_startup_errors = Off
+error_reporting = E_ALL
+log_errors = On
+```
+Avec cette configuration, les erreurs seront toujours enregistrées dans les journaux d’erreurs de votre serveur web mais ne seront pas affichées à l’utilisateur.
+
+
 
 ## Utiliser password_hash 
 * Il est important que vous utilisiez correctement les fonctions de hachage avant de les stocker. Le hachage de mots de passe est une opération irréversible produisant une chaîne de caractères de longueur fixe. 
@@ -29,11 +47,11 @@ On peut utiliser les fonctions **filter_var** et **filter_input** pour nettoyer 
 
 * Le “nettoyage” consiste a supprimer (ou échapper) les caractères illégaux ou considérés comme dangereux. [Doc PHP - Liste des filtres de nettoyages](http://www.php.net/manual/fr/filter.filters.sanitize.php)
 
-* La validation quand à elle, s’assure que les entrées extérieures correspondent à ce que vous attendiez. [Doc PHP - Liste des filtres de validation](http://www.php.net/manual/fr/filter.filters.validate.php)
+* La validation quand à elle, s’assure que les entrées extérieures correspondent à ce que vous attendiez. [Doc PHP - Liste des filtres de validation](http://www.php.net/manual/fr/filter.filters.validate.php).
 
-Des bibliothèques sont disponibles pour Symfony et Laravel :
-  - Symfony : [Doc Symfony - Validation](https://symfony.com/doc/current/validation.html)
-  - Laravel : [Doc Laravel - Validation](https://laravel.com/docs/5.6/validation)
+* Des bibliothèques sont disponibles pour Symfony et Laravel : 
+  * Symfony : [Doc Symfony - Validation](https://symfony.com/doc/current/validation.html)
+  * Laravel : [Doc Laravel - Validation](https://laravel.com/docs/5.6/validation)
 
 ## Crypter toutes les communications
 * Lors de la communication avec d'autres services ou mécanismes de stockages, il est important de toujours utiliser des connexions chiffrées.
