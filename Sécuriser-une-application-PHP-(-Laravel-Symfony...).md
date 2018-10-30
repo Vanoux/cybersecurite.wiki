@@ -30,9 +30,15 @@ if (password_verify('iamapassword', $hash)) {
 * Twig utilise sa propre syntaxe de modèle qui vous évite d'oublier d'échapper aux données de l'utilisateur.
 
 ## Filtrer et valider toutes les données
-* Quelle que soit l'origine des données, qu’il s’agisse d’un fichier de configuration, de l’environnement serveur, de GET et POST ou autre, il faut pas avoir confiance et absolument **filtrer et valider**. Pour cela des bibliothèques sont disponibles pour Symfony et Laravel
-* Symfony : [Doc Symfony - Validation](https://symfony.com/doc/current/validation.html)
-* Laravel : [Doc Laravel - Validation](https://laravel.com/docs/5.6/validation)
+* Quelle que soit l'origine des données, qu’il s’agisse d’un fichier de configuration, de l’environnement serveur, de GET et POST ou autre, il ne faut jamais faire confiance aux entrées extérieures dans votre code PHP. Pour cela il faut absolument prendre soin de **filtrer et valider** ces entrées. 
+* On peut utiliser les fonctions **filter_var** et **filter_input** pour nettoyer les entrées textuelles et valider les données comme les emails.
+Plus d'infos : 
+   - [Doc PHP - filter_var](http://php.net/manual/fr/function.filter-var.php) 
+   - [Doc PHP - filter_input](http://www.php.net/manual/fr/function.filter-input.php)
+
+* Des bibliothèques sont disponibles pour Symfony et Laravel :
+  - Symfony : [Doc Symfony - Validation](https://symfony.com/doc/current/validation.html)
+  - Laravel : [Doc Laravel - Validation](https://laravel.com/docs/5.6/validation)
 
 ## Utiliser des requêtes paramétrées
 * Pour éviter les attaques par injection SQL, ne jamais concaténer ou interpoler des chaînes SQL avec des données externes.
