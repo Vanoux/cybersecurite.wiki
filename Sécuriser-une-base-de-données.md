@@ -46,3 +46,5 @@ flush privileges;
 - S'asurer d'avoir une bonne authentification.
 - Encrypter les données et les backups.
 - Faire des backups régulièrs.
+
+[Confidentiality, Integrity & Availability](https://developer.mozilla.org/en-US/docs/Web/Security/Information_Security_Basics/Confidentiality,_Integrity,_and_Availability)
