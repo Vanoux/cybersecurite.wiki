@@ -22,7 +22,7 @@ app.use(helmet());
 
 * Utilisez les cookies de manière sécurisée  
 Il existe 2 modules remplaçant des fonctionnalités d'express:  
-** express-session : stocke les données de session sur le serveur, et ne sauvegarde que l'ID de la session dans le cookie du client  
-** cookie-session : stocke les données de session dans le cookie lui-même, sérialise la session entière sur le cookie. À utiliser uniquement avec des données de session peu nombreuses.  
+..* express-session : stocke les données de session sur le serveur, et ne sauvegarde que l'ID de la session dans le cookie du client  
+..* cookie-session : stocke les données de session dans le cookie lui-même, sérialise la session entière sur le cookie. À utiliser uniquement avec des données de session peu nombreuses.  
 
 * Assurer la sécurisation des dépendances  
