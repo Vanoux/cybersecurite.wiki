@@ -21,6 +21,20 @@ if (password_verify('iamapassword', $hash)) {
 * On utilisera password_verify dans la fonction qui servira lorsque l'utilisateur se connectera.
 * Plus d'info : [Doc PHP - password_hash](http://us2.php.net/manual/fr/function.password-hash.php)
 
+## Filtrer et valider toutes les données
+* Quelle que soit l'origine des données, qu’il s’agisse d’un fichier de configuration, de l’environnement serveur, de GET et POST ou autre, il ne faut jamais faire confiance aux entrées extérieures dans votre code PHP. Pour cela il faut absolument prendre soin de **filtrer et valider** ces entrées. 
+On peut utiliser les fonctions **filter_var** et **filter_input** pour nettoyer les entrées textuelles et valider les données comme les emails.
+   - [Doc PHP - filter_var](http://php.net/manual/fr/function.filter-var.php) 
+   - [Doc PHP - filter_input](http://www.php.net/manual/fr/function.filter-input.php)
+
+* Le “nettoyage” consiste a supprimer (ou échapper) les caractères illégaux ou considérés comme dangereux. [Doc PHP - Liste des filtres de nettoyages](http://www.php.net/manual/fr/filter.filters.sanitize.php)
+
+* La validation quand à elle, s’assure que les entrées extérieures correspondent à ce que vous attendiez. [Doc PHP - Liste des filtres de validation](http://www.php.net/manual/fr/filter.filters.validate.php)
+
+* Des bibliothèques sont disponibles pour Symfony et Laravel :
+  - Symfony : [Doc Symfony - Validation](https://symfony.com/doc/current/validation.html)
+  - Laravel : [Doc Laravel - Validation](https://laravel.com/docs/5.6/validation)
+
 ## Crypter toutes les communications
 * Lors de la communication avec d'autres services ou mécanismes de stockages, il est important de toujours utiliser des connexions chiffrées.
 * Avec Curl et Soap, notamment, il faut toujours utiliser les https URL des API pour vérifier que les données en transit sont cryptées.
@@ -28,16 +42,6 @@ if (password_verify('iamapassword', $hash)) {
 ## Utiliser un template framework
 * Pour éviter que des petits malins incorpore du code Javascript malveillant dans des formulaires ou pages contrôlées par l'utilisateur, on utilisera une solution de template personnalisée comme Twig.
 * Twig utilise sa propre syntaxe de modèle qui vous évite d'oublier d'échapper aux données de l'utilisateur.
-
-## Filtrer et valider toutes les données
-* Quelle que soit l'origine des données, qu’il s’agisse d’un fichier de configuration, de l’environnement serveur, de GET et POST ou autre, il ne faut jamais faire confiance aux entrées extérieures dans votre code PHP. Pour cela il faut absolument prendre soin de **filtrer et valider** ces entrées. 
-* On peut utiliser les fonctions **filter_var** et **filter_input** pour nettoyer les entrées textuelles et valider les données comme les emails.
-   - [Doc PHP - filter_var](http://php.net/manual/fr/function.filter-var.php) 
-   - [Doc PHP - filter_input](http://www.php.net/manual/fr/function.filter-input.php)
-
-* Des bibliothèques sont disponibles pour Symfony et Laravel :
-  - Symfony : [Doc Symfony - Validation](https://symfony.com/doc/current/validation.html)
-  - Laravel : [Doc Laravel - Validation](https://laravel.com/docs/5.6/validation)
 
 ## Utiliser des requêtes paramétrées
 * Pour éviter les attaques par injection SQL, ne jamais concaténer ou interpoler des chaînes SQL avec des données externes.
