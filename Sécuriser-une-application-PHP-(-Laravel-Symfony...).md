@@ -31,7 +31,7 @@ On peut utiliser les fonctions **filter_var** et **filter_input** pour nettoyer 
 
 * La validation quand à elle, s’assure que les entrées extérieures correspondent à ce que vous attendiez. [Doc PHP - Liste des filtres de validation](http://www.php.net/manual/fr/filter.filters.validate.php)
 
-* Des bibliothèques sont disponibles pour Symfony et Laravel :
+Des bibliothèques sont disponibles pour Symfony et Laravel :
   - Symfony : [Doc Symfony - Validation](https://symfony.com/doc/current/validation.html)
   - Laravel : [Doc Laravel - Validation](https://laravel.com/docs/5.6/validation)
 
