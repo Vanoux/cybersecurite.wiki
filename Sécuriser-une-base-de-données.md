@@ -26,6 +26,9 @@ flush privileges;
 
 ## Failles de sécurité : 
 
+- Données de connexion trop faibles.
+- Attaques DDoS. 
+- Surcharge du buffer (Quand un programme essaye de mettre plus de données dans le buffer qu'il peut en contenir)
 - Un mauvais déployement de la base de données.
 - Une base de données non à jour et non protégée.
 - Les fuites de données.
@@ -35,3 +38,11 @@ flush privileges;
 - Ne pas ségmenter la base de données en fonction des droits d'utilisateurs.
 - Les injections SQL, NoSQL.
 - Stocker les clés d'accès à la base de données sur des disques accessibles ou en ligne (e.g : [Trello](https://medium.freecodecamp.org/discovering-the-hidden-mine-of-credentials-and-sensitive-information-8e5ccfef2724)).
+
+## Methodes pour sécuriser la base de données 
+
+- Controller qui y a accès.
+- Auditer régulièrement sa base de données.
+- S'asurer d'avoir une bonne authentification.
+- Encrypter les données et les backups.
+- Faire des backups régulièrs.
