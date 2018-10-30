@@ -19,7 +19,7 @@ Utilisation:
 var helmet = require('helmet');
 app.use(helmet());
 ```  
-
+  
 4. #### Utilisez les cookies de manière sécurisée  
 Il existe 2 modules remplaçant des fonctionnalités d'express:  
 1.. express-session : stocke les données de session sur le serveur, et ne sauvegarde que l'ID de la session dans le cookie du client  
