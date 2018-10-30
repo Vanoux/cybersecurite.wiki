@@ -8,7 +8,8 @@
 * Il est important de désactiver display_error en production.
 
 ## Utiliser password_hash 
-* La meilleure façon de stocker et hacher les mots de passe, est d'utiliser la fonction php password_hash.
+* Il est important que vous utilisiez correctement les fonctions de hachage avant de les stocker. Le hachage de mots de passe est une opération irréversible produisant une chaîne de caractères de longueur fixe. 
+* La meilleure façon de stocker et hacher les mots de passe, est d'utiliser la fonction php password_hash qui utilise BCrypt, un algorithme très robuste.
 ```
 <?php
 
@@ -17,7 +18,8 @@ if (password_verify('iamapassword', $hash)) {
     echo "The hash matches!\n";
 }
 ```
-* On peut utiliser password_verify dans la fonction qui servira lorsque l'utilisateur se connectera.
+* On utilisera password_verify dans la fonction qui servira lorsque l'utilisateur se connectera.
+* Plus d'info : [Doc PHP - password_hash](http://us2.php.net/manual/fr/function.password-hash.php)
 
 ## Crypter toutes les communications
 * Lors de la communication avec d'autres services ou mécanismes de stockages, il est important de toujours utiliser des connexions chiffrées.
