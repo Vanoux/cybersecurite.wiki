@@ -45,4 +45,14 @@ Si vous préférez utiliser un assistant pour appliquer des mises à jour ou des
 ```sh
 $ snyk wizard
 ```  
-### 6. Recommandations supplémentaires  
+### 6. Modules NPM utiles  
+
+Voici une liste de modules NPM permettant de mettre en place certaines fonctionnalitésa de sécurité.  
+  
+`csurf`  —  Implement Anti-CSRF tokens to prevent cross site request forgery
+`cors`  —  Enable Cross origin resource sharing
+`hpp`  —  Protection from HTTP Parameter Pollution
+`express-content-length-validator`  —  Prevent DOS attacks
+`rate-limiter`  —  Prevent DOS attacks
+`helmet`  —  Set custom security headers
+`bunyan`  —  Logging  
