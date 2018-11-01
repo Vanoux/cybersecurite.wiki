@@ -59,7 +59,7 @@ On peut utiliser les fonctions **filter_var** et **filter_input** pour nettoyer 
 * Let's Encrypt est une autorité de certification, qui vous permettra d’obtenir un certificat pour le domaine de votre site Web et activer l'HTTPS. [Site officiel Let's Encrypt](https://letsencrypt.org/fr/)
 
 ## Échapper un code HTML ou Utiliser un template framework
-* Pour échapper du code HTML, il suffit d'utiliser la fonction htmlspecialchars() qui va transformer les chevrons des balises HTML<> en &lt; et &gt; respectivement. Cela provoquera l'affichage de la balise plutôt que son exécution.
+* Pour échapper du code HTML, il suffit d'utiliser la fonction htmlspecialchars() qui va transformer les chevrons des balises HTML<> en &lt; et &gt; respectivement. Cela provoquera l'affichage de la balise plutôt que son exécution. [Doc PHP - htmlspecialchars()](http://php.net/manual/fr/function.htmlspecialchars.php)
 * Pour éviter que des petits malins incorpore du code Javascript malveillant dans des formulaires ou pages contrôlées par l'utilisateur (exploitant la faille XSS pour cross-site scripting) on peut aussi utiliser une solution de template personnalisée comme par exemple Twig. Twig utilise sa propre syntaxe de modèle qui sert de défense contre les injections de code dans du HTML en échappant (escape) toutes les données dynamiques incluses dans le code HTML. [Doc officielle Twig](https://twig.symfony.com/)
 
 ## Utiliser des requêtes paramétrées
