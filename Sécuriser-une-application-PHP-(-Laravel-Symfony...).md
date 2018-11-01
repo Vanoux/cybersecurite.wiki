@@ -24,6 +24,24 @@ log_errors = On
 Avec cette configuration, les erreurs seront toujours enregistrées dans les journaux d’erreurs de votre serveur web mais ne seront pas affichées à l’utilisateur.
 
 
+## Filtrer et valider toutes les données
+* Quelle que soit l'origine des données, qu’il s’agisse d’un fichier de configuration, de l’environnement serveur, de GET et POST ou autre, il ne faut jamais faire confiance aux entrées extérieures dans votre code PHP. Pour cela il faut absolument prendre soin de **filtrer et valider** ces entrées. 
+On peut utiliser les fonctions **filter_var** et **filter_input** pour nettoyer les entrées textuelles et valider les données comme les emails.
+   - [Doc PHP - filter_var](http://php.net/manual/fr/function.filter-var.php) 
+   - [Doc PHP - filter_input](http://www.php.net/manual/fr/function.filter-input.php)
+
+* Le “nettoyage” consiste a supprimer (ou échapper) les caractères illégaux ou considérés comme dangereux. [Doc PHP - Liste des filtres de nettoyages](http://www.php.net/manual/fr/filter.filters.sanitize.php)
+
+* La validation quand à elle, s’assure que les entrées extérieures correspondent à ce que vous attendiez. [Doc PHP - Liste des filtres de validation](http://www.php.net/manual/fr/filter.filters.validate.php).
+
+* Des bibliothèques sont disponibles pour Symfony et Laravel : 
+  * Symfony : [Doc Symfony - Validation](https://symfony.com/doc/current/validation.html)
+  * Laravel : [Doc Laravel - Validation](https://laravel.com/docs/5.6/validation)
+
+
+## Échapper un code HTML ou Utiliser un template framework
+* Pour échapper du code HTML, il suffit d'utiliser la fonction htmlspecialchars() qui va transformer les chevrons des balises HTML<> en &lt; et &gt; respectivement. Cela provoquera l'affichage de la balise plutôt que son exécution. [Doc PHP - htmlspecialchars()](http://php.net/manual/fr/function.htmlspecialchars.php)
+* Pour éviter que des petits malins incorpore du code Javascript malveillant dans des formulaires ou pages contrôlées par l'utilisateur (exploitant la faille XSS pour cross-site scripting) on peut aussi utiliser une solution de template personnalisée comme par exemple Twig. Twig utilise sa propre syntaxe de modèle qui sert de défense contre les injections de code dans du HTML en échappant (escape) toutes les données dynamiques incluses dans le code HTML. [Doc officielle Twig](https://twig.symfony.com/)
 
 ## Utiliser password_hash 
 * Il est important que vous utilisiez correctement les fonctions de hachage avant de les stocker. Le hachage de mots de passe est une opération irréversible produisant une chaîne de caractères de longueur fixe. 
@@ -39,32 +57,17 @@ if (password_verify('iamapassword', $hash)) {
 * On utilisera password_verify dans la fonction qui servira lorsque l'utilisateur se connectera.
 * Plus d'info : [Doc PHP - password_hash](http://us2.php.net/manual/fr/function.password-hash.php)
 
-## Filtrer et valider toutes les données
-* Quelle que soit l'origine des données, qu’il s’agisse d’un fichier de configuration, de l’environnement serveur, de GET et POST ou autre, il ne faut jamais faire confiance aux entrées extérieures dans votre code PHP. Pour cela il faut absolument prendre soin de **filtrer et valider** ces entrées. 
-On peut utiliser les fonctions **filter_var** et **filter_input** pour nettoyer les entrées textuelles et valider les données comme les emails.
-   - [Doc PHP - filter_var](http://php.net/manual/fr/function.filter-var.php) 
-   - [Doc PHP - filter_input](http://www.php.net/manual/fr/function.filter-input.php)
-
-* Le “nettoyage” consiste a supprimer (ou échapper) les caractères illégaux ou considérés comme dangereux. [Doc PHP - Liste des filtres de nettoyages](http://www.php.net/manual/fr/filter.filters.sanitize.php)
-
-* La validation quand à elle, s’assure que les entrées extérieures correspondent à ce que vous attendiez. [Doc PHP - Liste des filtres de validation](http://www.php.net/manual/fr/filter.filters.validate.php).
-
-* Des bibliothèques sont disponibles pour Symfony et Laravel : 
-  * Symfony : [Doc Symfony - Validation](https://symfony.com/doc/current/validation.html)
-  * Laravel : [Doc Laravel - Validation](https://laravel.com/docs/5.6/validation)
-
-## Échapper un code HTML ou Utiliser un template framework
-* Pour échapper du code HTML, il suffit d'utiliser la fonction htmlspecialchars() qui va transformer les chevrons des balises HTML<> en &lt; et &gt; respectivement. Cela provoquera l'affichage de la balise plutôt que son exécution. [Doc PHP - htmlspecialchars()](http://php.net/manual/fr/function.htmlspecialchars.php)
-* Pour éviter que des petits malins incorpore du code Javascript malveillant dans des formulaires ou pages contrôlées par l'utilisateur (exploitant la faille XSS pour cross-site scripting) on peut aussi utiliser une solution de template personnalisée comme par exemple Twig. Twig utilise sa propre syntaxe de modèle qui sert de défense contre les injections de code dans du HTML en échappant (escape) toutes les données dynamiques incluses dans le code HTML. [Doc officielle Twig](https://twig.symfony.com/)
 
 ## Crypter toutes les communications
 * Lors de la communication avec d'autres services ou mécanismes de stockages, il est important de toujours utiliser des connexions chiffrées.
 * Avec un logiciel de transfert de données comme Curl (qui est une librairie permettant de faire des requêtes URL aux client tout cela en ligne de commande) notamment, il faut toujours utiliser les https URL des API pour vérifier que les données en transit sont cryptées.
 * Let's Encrypt est une autorité de certification, qui vous permettra d’obtenir un certificat pour le domaine de votre site Web et activer l'HTTPS. [Site officiel Let's Encrypt](https://letsencrypt.org/fr/)
 
+
 ## Utiliser des requêtes paramétrées
 * Pour éviter les attaques par injection SQL, ne jamais concaténer ou interpoler des chaînes SQL avec des données externes. https://github.com/Vanoux/cybersecurite/wiki/S%C3%A9curiser-une-base-de-donn%C3%A9es
 * On utilisera plutôt des requêtes paramétrées et des instructions préparées : [PHP doc - Requêtes préparées](https://secure.php.net/manual/fr/mysqli.quickstart.prepared-statements.php)
+
 
 ## Définir open_basedir
 * La directive open_basedir limite les fichiers accessibles par PHP à l'arborescence de répertoires spécifiée, y compris le fichier lui-même. Cette directive n'est PAS affectée par l'activation ou la désactivation du mode sans échec. 
