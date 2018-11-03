@@ -26,3 +26,5 @@
 * Utiliser les variables d'environnements
 * Penser à indiquer le buildpack
 * Faire un fichier procfile 
+### Naviguer avec un navigateur à jour
+* Ce qui est vrai pour un système d’exploitation, l’est également pour les logiciels qui y sont installés. Avant toute utilisation d’un navigateur, quel qu’il soit, il convient de s’assurer le plus tôt possible que celui-ci est à jour. Les navigateurs les plus récents proposent tous une fonctionnalité de mise jour automatique.
