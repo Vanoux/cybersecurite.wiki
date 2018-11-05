@@ -28,6 +28,7 @@ Avec cette configuration, les erreurs seront toujours enregistrées dans les jou
 * Quelle que soit l'origine des données, qu’il s’agisse d’un fichier de configuration, de l’environnement serveur, de GET et POST ou autre, il ne faut jamais faire confiance aux entrées extérieures dans votre code PHP. Pour cela il faut absolument prendre soin de **filtrer et valider** ces entrées. 
 On peut utiliser les fonctions **filter_var** et **filter_input** pour nettoyer les entrées textuelles et valider les données comme les emails.
    - [Doc PHP - filter_var](http://php.net/manual/fr/function.filter-var.php) 
+![](https://screenshots.firefox.com/l0MnXVp9sWKMDvDH/php.net)
    - [Doc PHP - filter_input](http://www.php.net/manual/fr/function.filter-input.php)
 
 * Le “nettoyage” consiste a supprimer (ou échapper) les caractères illégaux ou considérés comme dangereux. [Doc PHP - Liste des filtres de nettoyages](http://www.php.net/manual/fr/filter.filters.sanitize.php)
