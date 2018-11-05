@@ -27,12 +27,33 @@ Avec cette configuration, les erreurs seront toujours enregistrées dans les jou
 ## Filtrer et valider toutes les données
 * Quelle que soit l'origine des données, qu’il s’agisse d’un fichier de configuration, de l’environnement serveur, de GET et POST ou autre, il ne faut jamais faire confiance aux entrées extérieures dans votre code PHP. Pour cela il faut absolument prendre soin de **filtrer et valider** ces entrées. 
 On peut utiliser les fonctions **filter_var** et **filter_input** pour nettoyer les entrées textuelles et valider les données comme les emails.
-   - [Doc PHP - filter_var](http://php.net/manual/fr/function.filter-var.php) : 
+1.  [Doc PHP - filter_var](http://php.net/manual/fr/function.filter-var.php) : Filtre une variable avec un filtre spécifique. Retourne les données filtrées, ou FALSE si le filtre échoue. 
+```
+<?php
+$email = "toto@example.com";
 
-   - [Doc PHP - filter_input](http://www.php.net/manual/fr/function.filter-input.php) : Récupère une variable externe et la filtre
+if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
+  echo("$email est un mail valide");
+  } else {
+    echo("$email n'est pas un mail valide");
+    }
+?>
+```
+
+2.  [Doc PHP - filter_input](http://www.php.net/manual/fr/function.filter-input.php) : Récupère une variable externe et la filtre
+```
+<?php
+if (filter_input(INPUT_GET, "email", FILTER_VALIDATE_EMAIL)) {
+    echo("l'Email est valide");
+} else {
+    echo("l'Email n'est pas valide");
+}
+?>
+```
+_Vérifie si la variable externe 'email' est envoyée à la page PHP, via la méthode 'get', et vérifie également si c'est une adresse email valide._
 
 
-* Le “nettoyage” consiste a supprimer (ou échapper) les caractères illégaux ou considérés comme dangereux. [Doc PHP - Liste des filtres de nettoyages](http://www.php.net/manual/fr/filter.filters.sanitize.php)
+* Il y a pleins d'autres filtres de “nettoyage”. Ils consistent à supprimer (ou échapper) les caractères illégaux ou considérés comme dangereux. [Doc PHP - Liste des filtres de nettoyages](http://www.php.net/manual/fr/filter.filters.sanitize.php)
 
 * La validation quand à elle, s’assure que les entrées extérieures correspondent à ce que vous attendiez. [Doc PHP - Liste des filtres de validation](http://www.php.net/manual/fr/filter.filters.validate.php).
 
@@ -55,6 +76,7 @@ $hash = password_hash('iamapassword', PASSWORD_DEFAULT);
 if (password_verify('iamapassword', $hash)) {
     echo "The hash matches!\n";
 }
+?>
 ```
 * On utilisera password_verify dans la fonction qui servira lorsque l'utilisateur se connectera.
 * Plus d'info : [Doc PHP - password_hash](http://us2.php.net/manual/fr/function.password-hash.php)
@@ -68,7 +90,15 @@ if (password_verify('iamapassword', $hash)) {
 
 ## Utiliser des requêtes paramétrées
 * Pour éviter les attaques par injection SQL, ne jamais concaténer ou interpoler des chaînes SQL avec des données externes. https://github.com/Vanoux/cybersecurite/wiki/S%C3%A9curiser-une-base-de-donn%C3%A9es
-* On utilisera plutôt des requêtes paramétrées et des instructions préparées : [PHP doc - Requêtes préparées](https://secure.php.net/manual/fr/mysqli.quickstart.prepared-statements.php)
+* On utilisera plutôt des requêtes paramétrées et des instructions préparées, dans le but de figer une requête afin de la réutiliser plus tard dans ton code. La requête est ainsi compilée et analysée une seule fois par la bdd. Les requêtes paramétrées permettent donc d'optimiser les requêtes redondantes et surtout d'éviter les injections SQL. : [PHP doc - Requêtes préparées](https://secure.php.net/manual/fr/mysqli.quickstart.prepared-statements.php)
+```
+$req = $db->prepare("SELECT nom, prenom FROM table WHERE id = :id AND nom = :nom");
+$req->execute(array(
+   "id" => $ton_id,
+   "nom" => $un_nom_cible
+));
+```
+_En supposant que la variable $db contienne l'objet PDO qui permet de se connecter à la BDD._
 
 
 ## Définir open_basedir
