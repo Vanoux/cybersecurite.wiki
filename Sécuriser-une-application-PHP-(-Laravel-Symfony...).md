@@ -101,8 +101,3 @@ $req->execute(array(
 _En supposant que la variable $db contienne l'objet PDO qui permet de se connecter à la BDD._
 
 
-## Définir open_basedir
-* La directive open_basedir limite les fichiers accessibles par PHP à l'arborescence de répertoires spécifiée, y compris le fichier lui-même. Cette directive n'est PAS affectée par l'activation ou la désactivation du mode sans échec. 
-* Plus d'info : [Doc PHP - open_basedir](https://secure.php.net/manual/en/ini.core.php#ini.open-basedir)
-
-
