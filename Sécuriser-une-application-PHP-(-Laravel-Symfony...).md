@@ -84,7 +84,7 @@ if (password_verify('iamapassword', $hash)) {
 
 ## Crypter toutes les communications
 * Lors de la communication avec d'autres services ou mécanismes de stockages, il est important de toujours utiliser des connexions chiffrées.
-* Avec un logiciel de transfert de données comme Curl (qui est une librairie permettant de faire des requêtes URL aux client tout cela en ligne de commande) notamment, il faut toujours utiliser les https URL des API pour vérifier que les données en transit sont cryptées.
+* Avec un logiciel de transfert de données comme Curl (qui est une librairie permettant de faire des requêtes URL aux client tout cela en ligne de commande).
 * Let's Encrypt est une autorité de certification, qui vous permettra d’obtenir un certificat pour le domaine de votre site Web et activer l'HTTPS. [Site officiel Let's Encrypt](https://letsencrypt.org/fr/)
 
 
