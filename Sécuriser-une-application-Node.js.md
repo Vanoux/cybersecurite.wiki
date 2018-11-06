@@ -45,7 +45,23 @@ Si vous préférez utiliser un assistant pour appliquer des mises à jour ou des
 ```sh
 $ snyk wizard
 ```  
-### 6. Modules NPM utiles  
+### 6. Eviter d'utiliser la bibliothèque crypto de Node.js  
+
+Pour une meilleure sécurité utiliser des modules dédiés qui permettent de hasher et saler des mots de passe comme bcrypt, bien meilleur et plus sécurisé.  
+
+### 7. Limiter le nombre de requête de Login  
+
+Va permettre de se protéger des attaques de type brute-force en empêchant un nombre de requête de login trop important.  
+
+### 8. Ne pas lancer node.js en root  
+
+Pour ne pas laisser l'attaquant maître de la machine sur laquelle tourne le serveur node si jamais il arrive à s'y introduire.  
+
+### 9. Cacher le détail des erreurs au client  
+
+Pour ne pas laisser visible des informations sensibles sur l'application, comme le chemin d'acces du serveur ou les modules utilisés etc...  
+
+### 10. Modules NPM utiles  
 
 Voici une liste de modules NPM permettant de mettre en place certaines fonctionnalitésa de sécurité.  
   
