@@ -90,7 +90,7 @@ if (password_verify('iamapassword', $hash)) {
 
 ## Utiliser des requêtes paramétrées
 * Pour éviter les attaques par injection SQL, ne jamais concaténer ou interpoler des chaînes SQL avec des données externes. https://github.com/Vanoux/cybersecurite/wiki/S%C3%A9curiser-une-base-de-donn%C3%A9es
-* On utilisera plutôt des requêtes paramétrées et des instructions préparées, dans le but de figer une requête afin de la réutiliser plus tard dans ton code. La requête est ainsi compilée et analysée une seule fois par la bdd. Les requêtes paramétrées permettent donc d'optimiser les requêtes redondantes et surtout d'éviter les injections SQL. : [PHP doc - Requêtes préparées](https://secure.php.net/manual/fr/mysqli.quickstart.prepared-statements.php)
+* On utilisera plutôt des requêtes paramétrées et des instructions préparées, dans le but de figer une requête afin de la réutiliser plus tard dans le code. La requête est ainsi compilée et analysée une seule fois par la bdd. Les requêtes paramétrées permettent donc d'optimiser les requêtes redondantes et surtout d'éviter les injections SQL. : [PHP doc - Requêtes préparées](https://secure.php.net/manual/fr/mysqli.quickstart.prepared-statements.php)
 ```
 $req = $db->prepare("SELECT nom, prenom FROM table WHERE id = :id AND nom = :nom");
 $req->execute(array(
